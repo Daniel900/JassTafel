@@ -37,6 +37,8 @@ export interface GameState {
   /** Melds announced during the current round. */
   pendingMelds: [Meld[], Meld[]];
   history: RoundResult[];
+  /** Rounds taken back with "Letzte Runde rückgängig" that can be restored again (last = next to restore). */
+  redo: RoundResult[];
   /** Games won in earlier games of this Jass evening (current game not included). */
   wins: [number, number];
 }
@@ -49,6 +51,7 @@ export const createGame = (teams: [string, string] = ['Team 1', 'Team 2']): Game
   trumpTeam: 0,
   pendingMelds: [[], []],
   history: [],
+  redo: [],
   wins: [0, 0],
 });
 
@@ -60,6 +63,8 @@ export type GameAction =
   | { type: 'setMeldRank'; team: TeamIndex; meldType: MeldType; rank: Rank }
   | { type: 'confirmRound'; team: TeamIndex; points: number }
   | { type: 'undoRound' }
+  /** Restores the round taken back last with undoRound. */
+  | { type: 'redoRound' }
   | { type: 'renameTeam'; team: TeamIndex; name: string }
   /** End screen: start the next game, books the win and keeps the win counter. */
   | { type: 'nextGame' }
@@ -87,7 +92,17 @@ export function previewRound(
   return { cardPoints, melds: evaluateMelds(state.pendingMelds, cardPoints, state.trumpTeam) };
 }
 
+/** Actions that do not invalidate the rounds that can be restored with redo. */
+const KEEPS_REDO: ReadonlySet<GameAction['type']> = new Set(['undoRound', 'redoRound', 'renameTeam']);
+
 export function gameReducer(state: GameState, action: GameAction): GameState {
+  const next = reduce(state, action);
+  // Any other change (new round, Meldung, Trumpf, new game …) makes the undone rounds obsolete.
+  if (next !== state && !KEEPS_REDO.has(action.type) && next.redo.length > 0) return { ...next, redo: [] };
+  return next;
+}
+
+function reduce(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'addMeld': {
       if (!isValidMeld(action.meld)) return state;
@@ -139,6 +154,19 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         trumpTeam: last.trumpTeam,
         pendingMelds: last.melds,
         history: state.history.slice(0, -1),
+        redo: [...state.redo, last],
+      };
+    }
+    case 'redoRound': {
+      const round = state.redo[state.redo.length - 1];
+      if (!round || isGameOver(state)) return state;
+      return {
+        ...state,
+        round: round.number + 1,
+        trumpTeam: other(round.trumpTeam),
+        pendingMelds: [[], []],
+        history: [...state.history, round],
+        redo: state.redo.slice(0, -1),
       };
     }
     case 'renameTeam': {

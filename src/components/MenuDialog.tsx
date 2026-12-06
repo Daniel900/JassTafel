@@ -7,12 +7,23 @@ interface Props {
   rotateTop: boolean;
   onToggleRotate: () => void;
   onUndo: () => void;
+  onRedo: () => void;
   onNewGame: () => void;
   onShowRules: () => void;
   onClose: () => void;
 }
 
-export function MenuDialog({ state, rotateTop, onToggleRotate, onUndo, onNewGame, onShowRules, onClose }: Props) {
+export function MenuDialog({ state, rotateTop, onToggleRotate, onUndo, onRedo, onNewGame, onShowRules, onClose }: Props) {
+  const nextRedo = state.redo[state.redo.length - 1];
+  // Undo/redo close the menu right away, so a second tap can't undo another round by accident.
+  const undo = () => {
+    onUndo();
+    onClose();
+  };
+  const redo = () => {
+    onRedo();
+    onClose();
+  };
   const confirmNewGame = () => {
     if (window.confirm('Neuen Jass-Abend starten? Punkte und gewonnene Spiele werden gelöscht.')) {
       onNewGame();
@@ -22,8 +33,11 @@ export function MenuDialog({ state, rotateTop, onToggleRotate, onUndo, onNewGame
   return (
     <Dialog title="Menü" onClose={onClose}>
       <div className="menu-actions">
-        <button type="button" className="secondary-btn" onClick={onUndo} disabled={state.history.length === 0}>
+        <button type="button" className="secondary-btn" onClick={undo} disabled={state.history.length === 0}>
           Letzte Runde rückgängig
+        </button>
+        <button type="button" className="secondary-btn" onClick={redo} disabled={!nextRedo}>
+          {nextRedo ? `Runde ${nextRedo.number} wiederherstellen` : 'Runde wiederherstellen'}
         </button>
         <button type="button" className="secondary-btn" onClick={confirmNewGame}>
           Neuer Jass-Abend

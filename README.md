@@ -14,7 +14,7 @@ The whole game state lives **only in the browser** (localStorage), so a page rel
 - **Win counter ("Siege")** per team for the whole Jass evening. The winner of a game gets 1 win, or **2 wins** if the other team has fewer than 500 points.
   - End screen **"Nächstes Spiel"**: books the win and starts the next game. The win counter is kept, and Trumpf keeps alternating from the last round.
   - Menu **"Neuer Jass-Abend"**: starts completely fresh. Points and win counter are reset.
-- Round counter, history, undo of the last round and team names.
+- Round counter, history, team names, and **undo / redo** of rounds in the menu ("Letzte Runde rückgängig" / "Runde X wiederherstellen", several steps; a new round or change clears the redo list).
 - **Regeln & Anleitung** in the menu: the complete rules and how to use the Tafel, in German.
 - **Screen stays on** while the app is open (Screen Wake Lock API). This needs HTTPS and a browser with support (Chrome/Android, Safari on iOS 16.4+; as a home-screen app on iOS 18.4+).
 - **Always portrait on phones:** the home-screen app asks for portrait (Android honours this). Where the orientation can't be locked (e.g. iPhone), a phone held in landscape shows the board rotated back, so it stays exactly the same relative to the phone. Tablets may use landscape.
@@ -104,3 +104,7 @@ Put the app behind your reverse proxy (Traefik, Caddy, nginx, …) with HTTPS so
    - An environment called `production`. You can add a manual approval step there if you like.
 
    If you don't want to use SSH, you can run [Watchtower](https://containrrr.dev/watchtower/) on the server to pull `:latest` automatically instead.
+
+## Credits
+
+Card pictures: French (international) deck by Adrian Kennard (https://www.me.uk/cards/), public domain (CC0 1.0), via the npm package [`@letele/playing-cards`](https://github.com/letele/playing-cards). The corner letters of Bube and Dame are redrawn as **B** (Bauer) and **D** (Dame) as on a German Skat deck. Only the 32 Skat cards are bundled, loaded in the background after the app starts.

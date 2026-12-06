@@ -164,6 +164,7 @@ export default function App() {
             rotateTop={rotateTop}
             onToggleRotate={toggleRotate}
             onUndo={() => dispatch({ type: 'undoRound' })}
+            onRedo={() => dispatch({ type: 'redoRound' })}
             onNewGame={() => dispatch({ type: 'newGame' })}
             onShowRules={() => setOpen({ kind: 'rules' })}
             onClose={() => setOpen(null)}

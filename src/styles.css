@@ -399,3 +399,7 @@ body:has(.tafel--idle) { background: #000; }
 .rules__table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
 .rules__table th, .rules__table td { padding: 5px 4px; border-bottom: 1px solid rgba(100, 116, 139, 0.25); text-align: right; }
 .rules__table th:first-child, .rules__table td:first-child { text-align: left; }
+
+/* Real card pictures (Melden, highest card) */
+.card-picture { display: block; border-radius: 6%; }
+.card-picture--loading { display: block; background: #fff; border: 1px solid var(--card-border); border-radius: 6px; }

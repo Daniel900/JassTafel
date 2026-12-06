@@ -103,9 +103,17 @@ describe('App', () => {
     expect(screen.getByTestId('total-1')).toHaveTextContent('257');
     await user.click(screen.getByRole('button', { name: 'Menü' }));
     await user.click(screen.getByRole('button', { name: 'Letzte Runde rückgängig' }));
-    await user.click(screen.getByRole('button', { name: 'Schliessen' }));
+    // the menu is closed right away
+    expect(screen.queryByRole('dialog', { name: 'Menü' })).not.toBeInTheDocument();
     expect(screen.getByTestId('total-1')).toHaveTextContent('0');
     expect(screen.getByTestId('round')).toHaveTextContent('Runde 1');
+
+    // … and the round can be restored again
+    await user.click(screen.getByRole('button', { name: 'Menü' }));
+    await user.click(screen.getByRole('button', { name: 'Runde 1 wiederherstellen' }));
+    expect(screen.queryByRole('dialog', { name: 'Menü' })).not.toBeInTheDocument();
+    expect(screen.getByTestId('total-1')).toHaveTextContent('257');
+    expect(screen.getByTestId('round')).toHaveTextContent('Runde 2');
   });
 
   it('moves the Trumpf indicator to the other team after each round', async () => {
