@@ -227,3 +227,45 @@ describe('win counter (Siege)', () => {
     expect(g.wins).toEqual([0, 0]);
   });
 });
+
+describe('undo / redo', () => {
+  it('restores undone rounds one after another', () => {
+    let g = play(createGame(), 0, 100, 3); // rounds 1–3
+    const after3 = g;
+    g = gameReducer(g, { type: 'undoRound' });
+    g = gameReducer(g, { type: 'undoRound' });
+    expect(g.round).toBe(2);
+    expect(g.redo.map((r) => r.number)).toEqual([3, 2]);
+    g = gameReducer(g, { type: 'redoRound' });
+    expect(g.round).toBe(3);
+    expect(g.history.map((r) => r.number)).toEqual([1, 2]);
+    g = gameReducer(g, { type: 'redoRound' });
+    expect(g.history).toEqual(after3.history);
+    expect(g.round).toBe(4);
+    expect(g.trumpTeam).toBe(after3.trumpTeam);
+    expect(totalScore(g, 0)).toBe(300);
+    expect(g.redo).toEqual([]);
+    // nothing left to restore
+    expect(gameReducer(g, { type: 'redoRound' })).toBe(g);
+  });
+
+  it('a new round clears the rounds that could be restored', () => {
+    let g = play(createGame(), 0, 100, 2);
+    g = gameReducer(g, { type: 'undoRound' });
+    g = gameReducer(g, { type: 'confirmRound', team: 1, points: 80 });
+    expect(g.redo).toEqual([]);
+  });
+
+  it('changing Meldungen or Trumpf after undo also clears them, renaming does not', () => {
+    let g = gameReducer(play(createGame(), 0, 100, 2), { type: 'undoRound' });
+    expect(gameReducer(g, { type: 'renameTeam', team: 0, name: 'X' }).redo).toHaveLength(1);
+    expect(gameReducer(g, { type: 'setTrumpTeam', team: 1 }).redo).toEqual([]);
+    g = gameReducer(g, { type: 'addMeld', team: 0, meld: { id: 's', type: 'steck' } });
+    expect(g.redo).toEqual([]);
+  });
+
+  it('starting a new game or evening clears them', () => {
+    const g = gameReducer(play(createGame(), 0, 100, 2), { type: 'undoRound' });
+    expect(gameReducer(g, { type: 'newGame' }).redo).toEqual([]);
+  });
+});

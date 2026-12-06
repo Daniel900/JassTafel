@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { CardFan, CardImage } from './CardImage';
+import { CardFan, CardImage, cardPictureName } from './CardImage';
 import { MeldIcon } from './MeldIcon';
 
 describe('CardImage', () => {
@@ -21,5 +21,30 @@ describe('CardImage', () => {
       'Herz Bauer',
       'Karo Bauer',
     ]);
+  });
+
+  it('maps Skat cards to the French deck pictures', () => {
+    expect(cardPictureName({ suit: 'herz', rank: 'D' })).toBe('Hq');
+    expect(cardPictureName({ suit: 'kreuz', rank: 'B' })).toBe('Cj');
+    expect(cardPictureName({ suit: 'pik', rank: 'A' })).toBe('Sa');
+    expect(cardPictureName({ suit: 'karo', rank: '10' })).toBe('D10');
+  });
+
+  it('shows the real card picture once loaded', async () => {
+    const { container } = render(<CardImage card={{ suit: 'pik', rank: 'K' }} />);
+    await screen.findByRole('img', { name: 'Pik König' });
+    await vi.waitFor(() => expect(container.querySelector('svg')).not.toBeNull());
+    expect(container.querySelector('svg')).toHaveAttribute('aria-label', 'Pik König');
+  });
+
+  it('shows the Skat letters B and D instead of J and Q on Bauer and Dame', async () => {
+    const { container } = render(<CardImage card={{ suit: 'herz', rank: 'D' }} />);
+    await vi.waitFor(() => expect(container.querySelectorAll('svg').length).toBeGreaterThan(1));
+    const outer = container.querySelector('svg')!;
+    expect(outer).toHaveAttribute('aria-label', 'Herz Dame');
+    // the redrawn corner letter at both corners, in the suit colour
+    const letters = outer.querySelectorAll(':scope > svg[viewBox="-500 -500 1000 1000"] path, :scope > g svg path');
+    expect(letters).toHaveLength(2);
+    letters.forEach((l) => expect(l).toHaveAttribute('stroke', 'red'));
   });
 });
