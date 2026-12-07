@@ -194,18 +194,23 @@ describe('win counter (Siege)', () => {
     expect(g.wins).toEqual([1, 2]);
   });
 
-  it('keeps Trumpf alternating into the next game', () => {
-    // 4 rounds: Trumpf 0, 1, 0, 1 → the next game starts with team 0's turn after team 1
+  it('gives Trumpf to the losing team in the next game', () => {
+    // team 1 wins in 4 rounds; the next round would be team 0's turn anyway → team 0 (loser)
     let g = play(createGame(), 1, 257, 4);
-    expect(g.history[3].trumpTeam).toBe(1);
     g = gameReducer(g, { type: 'nextGame' });
     expect(g.trumpTeam).toBe(0);
-    // 3 rounds: Trumpf 0, 1, 0 → next game starts with team 1
-    g = play(g, 1, 257, 3);
-    g = play(g, 0, 100, 7); // team 0 can't reach 1000 here, team 1 wins at 771 + 7×57 = 1170
-    const last = g.history[g.history.length - 1].trumpTeam;
+    // team 1 wins again, after 5 rounds (Trumpf 0, 1, 0, 1, 0): in the rotation team 1 (winner)
+    // would be next – but the losing team 0 gets Trumpf
+    g = play(g, 1, 257, 3); // 771
+    g = play(g, 1, 157, 2); // 928, 1085 → won
+    expect(g.history).toHaveLength(5);
+    expect(g.trumpTeam).toBe(1); // rotation would give it to the winner
     g = gameReducer(g, { type: 'nextGame' });
-    expect(g.trumpTeam).toBe(last === 0 ? 1 : 0);
+    expect(g.trumpTeam).toBe(0);
+    // team 0 wins → team 1 (loser) has Trumpf first
+    g = play(g, 0, 257, 4);
+    g = gameReducer(g, { type: 'nextGame' });
+    expect(g.trumpTeam).toBe(1);
   });
 
   it('ignores "Nächstes Spiel" while the game is still running', () => {

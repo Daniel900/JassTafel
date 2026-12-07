@@ -25,6 +25,7 @@ describe('RulesDialog', () => {
     expect(text).toContain('Skat-Blatt');
     expect(text).toContain('Man muss immer die ausgespielte Farbe angeben');
     expect(text).toContain('Beim Schieben dürfen keine Absprachen');
+    expect(text).toContain('hat im nächsten Spiel zuerst das Verlierer-Team den Trumpf');
     expect(text).not.toContain('am Tisch fest');
     expect(text).toContain('5 Punkte für den letzten Stich');
     expect(text).toContain('157 Punkte');
