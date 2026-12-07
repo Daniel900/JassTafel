@@ -127,9 +127,9 @@ export function RulesDialog({ onClose }: Props) {
             ist also {ROUND_TOTAL} Punkte wert.
           </p>
           <p>
-            Match: Macht ein Team <em>alle</em> Stiche, erhält es {MATCH_POINTS}{' '}
+            Match: Macht ein Team alle Stiche, erhält es {MATCH_POINTS}{' '}
             Punkte, das andere Team 0. Hat ein Team zwar {ROUND_TOTAL} Punkte, das andere aber einen Stich ohne Punkte
-            gemacht (z. B. nur 7er und 8er), ist es <em>kein</em> Match: dann zählt es {ROUND_TOTAL} : 0.
+            gemacht (z. B. nur 7er und 8er), ist es kein Match: dann zählt es {ROUND_TOTAL} : 0.
           </p>
         </Section>
 
@@ -174,7 +174,7 @@ export function RulesDialog({ onClose }: Props) {
           </table>
           <p>
             Welches Team bekommt die Meldepunkte? Nur das Team mit der{' '}
-            höchsten einzelnen Meldung erhält Meldepunkte – dann aber für <em>alle</em> seine
+            höchsten einzelnen Meldung erhält Meldepunkte – dann aber für alle seine
             Meldungen. Das andere Team erhält für seine Meldungen nichts.
           </p>
           <p>
@@ -239,7 +239,7 @@ export function RulesDialog({ onClose }: Props) {
             </li>
             <li>
               Spielende: «Nächstes Spiel» startet das nächste Spiel, die Siege bleiben und das Verlierer-Team hat zuerst den Trumpf. Im Menü
-              startet «Neuer Jass-Abend» ganz von vorne – Punkte <em>und</em> Siege werden gelöscht.
+              startet «Neuer Jass-Abend» ganz von vorne – Punkte und Siege werden gelöscht.
             </li>
             <li>
               Fehler korrigieren: Im Menü «Letzte Runde rückgängig». Dort seht ihr auch den Verlauf
