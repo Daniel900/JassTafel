@@ -23,27 +23,27 @@ export function RulesDialog({ onClose }: Props) {
       <div className="rules">
         <Section title="1. Überblick" open>
           <p>
-            Gespielt wird der <strong>Schieber</strong>: 4 Spieler in 2 Teams zu je 2 Personen. Die Partner sitzen
+            Gespielt wird der Schieber: 4 Spieler in 2 Teams zu je 2 Personen. Die Partner sitzen
             sich gegenüber. Jedes Team zählt seine Punkte auf seiner Hälfte der Tafel.
           </p>
           <p>
-            Ziel: Das Team, das zuerst <strong>{TARGET_SCORE} Punkte</strong> erreicht, gewinnt das Spiel. Über einen
-            ganzen Jass-Abend werden die gewonnenen Spiele als <strong>Siege</strong> gezählt.
+            Ziel: Das Team, das zuerst {TARGET_SCORE} Punkte erreicht, gewinnt das Spiel. Über einen
+            ganzen Jass-Abend werden die gewonnenen Spiele als Siege gezählt.
           </p>
         </Section>
 
         <Section title="2. Karten">
           <p>
-            Wir spielen mit dem <strong>Skat-Blatt</strong>: 32 Karten, von der 7 bis zum Ass, ohne Joker. Die Farben
+            Wir spielen mit dem Skat-Blatt: 32 Karten, von der 7 bis zum Ass, ohne Joker. Die Farben
             sind Kreuz ♣, Pik ♠, Herz ♥ und Karo ♦. Jeder Spieler erhält 8 Karten.
           </p>
           <p>Rangfolge der Karten (hoch → tief):</p>
           <ul>
             <li>
-              <strong>Trumpf:</strong> Bauer, 9 (Nell), Ass, König, Dame, 10, 8, 7
+              Trumpf: Bauer, 9 (Nell), Ass, König, Dame, 10, 8, 7
             </li>
             <li>
-              <strong>Andere Farben:</strong> Ass, König, Dame, Bauer, 10, 9, 8, 7
+              Andere Farben: Ass, König, Dame, Bauer, 10, 9, 8, 7
             </li>
           </ul>
           <p>Für Folgen beim Melden gilt die natürliche Reihenfolge: 7, 8, 9, 10, Bauer, Dame, König, Ass.</p>
@@ -53,11 +53,11 @@ export function RulesDialog({ onClose }: Props) {
           <p>
             In jeder Runde bestimmt ein Team den Trumpf. Das wechselt nach jeder Runde zum anderen Team. Nach einem
             Spielende hat im nächsten Spiel zuerst das Verlierer-Team den Trumpf. Wer am Zug ist, darf den Trumpf selbst wählen oder zum
-            Partner <strong>schieben</strong>, der dann wählen muss. Beim Schieben dürfen keine Absprachen
+            Partner schieben, der dann wählen muss. Beim Schieben dürfen keine Absprachen
             stattfinden – weder Worte noch Zeichen über die eigenen Karten.
           </p>
           <p>
-            Auf der Tafel zeigt das gelbe Feld <strong>«Trumpf»</strong>, welches Team diese Runde den Trumpf hat.
+            Auf der Tafel zeigt das gelbe Feld «Trumpf», welches Team diese Runde den Trumpf hat.
             Stimmt es nicht, tippt man beim richtigen Team auf «Trumpf?».
           </p>
         </Section>
@@ -69,7 +69,7 @@ export function RulesDialog({ onClose }: Props) {
             Runde vorbei.
           </p>
           <p>
-            <strong>Farbe angeben:</strong> Man muss immer die ausgespielte Farbe angeben. Ausnahmen: Man hat diese
+            Farbe angeben: Man muss immer die ausgespielte Farbe angeben. Ausnahmen: Man hat diese
             Farbe nicht – dann darf man eine beliebige Karte spielen – oder man spielt einen Trumpf. Ein Trumpf darf
             also jederzeit gespielt werden.
           </p>
@@ -123,11 +123,11 @@ export function RulesDialog({ onClose }: Props) {
             </tbody>
           </table>
           <p>
-            Zusammen sind das 152 Punkte, dazu kommen <strong>5 Punkte für den letzten Stich</strong> – eine Runde
-            ist also <strong>{ROUND_TOTAL} Punkte</strong> wert.
+            Zusammen sind das 152 Punkte, dazu kommen 5 Punkte für den letzten Stich – eine Runde
+            ist also {ROUND_TOTAL} Punkte wert.
           </p>
           <p>
-            <strong>Match:</strong> Macht ein Team <em>alle</em> Stiche, erhält es <strong>{MATCH_POINTS}</strong>{' '}
+            Match: Macht ein Team <em>alle</em> Stiche, erhält es {MATCH_POINTS}{' '}
             Punkte, das andere Team 0. Hat ein Team zwar {ROUND_TOTAL} Punkte, das andere aber einen Stich ohne Punkte
             gemacht (z. B. nur 7er und 8er), ist es <em>kein</em> Match: dann zählt es {ROUND_TOTAL} : 0.
           </p>
@@ -173,8 +173,8 @@ export function RulesDialog({ onClose }: Props) {
             </tbody>
           </table>
           <p>
-            <strong>Welches Team bekommt die Meldepunkte?</strong> Nur das Team mit der{' '}
-            <strong>höchsten einzelnen Meldung</strong> erhält Meldepunkte – dann aber für <em>alle</em> seine
+            Welches Team bekommt die Meldepunkte? Nur das Team mit der{' '}
+            höchsten einzelnen Meldung erhält Meldepunkte – dann aber für <em>alle</em> seine
             Meldungen. Das andere Team erhält für seine Meldungen nichts.
           </p>
           <p>
@@ -184,32 +184,32 @@ export function RulesDialog({ onClose }: Props) {
             <li>Zuerst zählen die Punkte (z. B. Vierblatt 50 schlägt Dreiblatt 20).</li>
             <li>Bei gleichen Punkten schlägt das Fünfblatt den Vierling.</li>
             <li>
-              Bei gleicher Art (z. B. beide ein Dreiblatt) gewinnt die <strong>höhere Karte</strong> – bei Folgen die
+              Bei gleicher Art (z. B. beide ein Dreiblatt) gewinnt die höhere Karte – bei Folgen die
               höchste Karte der Folge, beim Vierling die Karte selbst. Die Farbe spielt keine Rolle.
             </li>
             <li>
-              Sind beide Meldungen genau gleich hoch, gewinnt das <strong>Team, das den Trumpf hat</strong>.
+              Sind beide Meldungen genau gleich hoch, gewinnt das Team, das den Trumpf hat.
             </li>
           </ol>
           <p>
-            <strong>Mindestens ein Punkt:</strong> Meldepunkte zählen nur, wenn das Team in dieser Runde mindestens
+            Mindestens ein Punkt: Meldepunkte zählen nur, wenn das Team in dieser Runde mindestens
             einen Kartenpunkt gemacht hat. Hat das Team mit der höchsten Meldung keinen Punkt gemacht, erhält
             stattdessen das andere Team seine Meldepunkte.
           </p>
           <p>
-            <strong>Steck</strong> zählt immer – unabhängig von der höchsten Meldung und auch dann, wenn das Team keinen Punkt
+            Steck zählt immer – unabhängig von der höchsten Meldung und auch dann, wenn das Team keinen Punkt
             gemacht hat.
           </p>
         </Section>
 
         <Section title="7. Spielende & Siege">
           <p>
-            Das Spiel endet, sobald ein Team <strong>{TARGET_SCORE} Punkte</strong> erreicht. Erreichen beide Teams in
+            Das Spiel endet, sobald ein Team {TARGET_SCORE} Punkte erreicht. Erreichen beide Teams in
             derselben Runde {TARGET_SCORE} Punkte, gewinnt das Team mit mehr Punkten; bei Gleichstand das Team, das in
             dieser Runde den Trumpf hatte.
           </p>
           <p>
-            Das Gewinner-Team erhält <strong>1 Sieg</strong> – oder <strong>2 Siege</strong>, wenn das andere Team
+            Das Gewinner-Team erhält 1 Sieg – oder 2 Siege, wenn das andere Team
             weniger als {DOUBLE_WIN_THRESHOLD} Punkte hat.
           </p>
         </Section>
@@ -217,44 +217,44 @@ export function RulesDialog({ onClose }: Props) {
         <Section title="8. So bedient ihr die Tafel">
           <ul>
             <li>
-              <strong>Melden:</strong> Während der Runde tippt jedes Team auf seiner Hälfte auf «Melden» und wählt die
+              Melden: Während der Runde tippt jedes Team auf seiner Hälfte auf «Melden» und wählt die
               Meldung – ein Tipp genügt. Falsch gemeldet? Mit dem ✕ an der Meldung wieder entfernen.
             </li>
             <li>
-              <strong>Höchste Karte:</strong> Haben beide Teams als höchste Meldung die gleiche Art (z. B. beide ein
+              Höchste Karte: Haben beide Teams als höchste Meldung die gleiche Art (z. B. beide ein
               Dreiblatt), erscheint ein geteilter Bildschirm: Jedes Team wählt auf seiner Seite seine höchste Karte. Mit
               «Später» kann man das verschieben, vor dem Eintragen der Punkte muss es aber gewählt sein.
             </li>
             <li>
-              <strong>Punkte:</strong> Nach der Runde zählt ein Team seine Kartenpunkte und tippt sie unter «Punkte»
+              Punkte: Nach der Runde zählt ein Team seine Kartenpunkte und tippt sie unter «Punkte»
               ein. Die Punkte des anderen Teams ({ROUND_TOTAL} minus eure Punkte) und die Meldepunkte werden
               automatisch berechnet und angezeigt. Bei allen Stichen: «Match» ({MATCH_POINTS}). Mit «Bestätigen» wird
               alles eingetragen und die nächste Runde beginnt.
             </li>
             <li>
-              <strong>Trumpf:</strong> Das Feld «Trumpf» wandert nach jeder Runde automatisch zum anderen Team.
+              Trumpf: Das Feld «Trumpf» wandert nach jeder Runde automatisch zum anderen Team.
             </li>
             <li>
-              <strong>Siege:</strong> Neben der Runden-Anzeige sieht jedes Team seine Siege des Abends.
+              Siege: Neben der Runden-Anzeige sieht jedes Team seine Siege des Abends.
             </li>
             <li>
-              <strong>Spielende:</strong> «Nächstes Spiel» startet das nächste Spiel, die Siege bleiben und das Verlierer-Team hat zuerst den Trumpf. Im Menü
+              Spielende: «Nächstes Spiel» startet das nächste Spiel, die Siege bleiben und das Verlierer-Team hat zuerst den Trumpf. Im Menü
               startet «Neuer Jass-Abend» ganz von vorne – Punkte <em>und</em> Siege werden gelöscht.
             </li>
             <li>
-              <strong>Fehler korrigieren:</strong> Im Menü «Letzte Runde rückgängig». Dort seht ihr auch den Verlauf
+              Fehler korrigieren: Im Menü «Letzte Runde rückgängig». Dort seht ihr auch den Verlauf
               aller Runden.
             </li>
             <li>
-              <strong>Teamnamen:</strong> Auf den Namen tippen, um ihn zu ändern.
+              Teamnamen: Auf den Namen tippen, um ihn zu ändern.
             </li>
             <li>
-              <strong>Bildschirm:</strong> Die Tafel bleibt eingeschaltet, solange sie offen ist. Nach 30 Sekunden
+              Bildschirm: Die Tafel bleibt eingeschaltet, solange sie offen ist. Nach 30 Sekunden
               ohne Berührung wechselt sie in eine schwarze Ansicht mit weissen Linien (schont OLED-Bildschirme) –
               alles bleibt bedienbar, ein Tipp bringt die Farben zurück.
             </li>
             <li>
-              <strong>Speichern:</strong> Der Spielstand bleibt im Browser gespeichert, auch nach dem Neuladen der
+              Speichern: Der Spielstand bleibt im Browser gespeichert, auch nach dem Neuladen der
               Seite.
             </li>
           </ul>
