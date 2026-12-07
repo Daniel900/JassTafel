@@ -50,8 +50,8 @@ If one team won **all tricks**, tap the **Match** preset next to the input field
 | Vier Buur (all Bauern)| 200    | –              |
 | Steck (D+K trump)     | 20     | –              |
 
-- Only the team with the **highest single meld** gets its melds counted (all of them), and only if that team made at least one card point.
-- If that team made **no** card point, the **other team** gets its melds counted instead (if it has any).
+- Only the team with the **highest single meld** gets its melds counted (all of them), and only if that team won at least one trick (Stich) – a trick without points is enough. So a team gets no Meldepunkte only if the other team made a Match.
+- If that team won **no** trick (Match of the other team), the **other team** gets its melds counted instead (if it has any).
 - Melds are compared by points first. When the points are equal, Fünfblatt beats Vierling. After that, the higher card wins. The suit never matters: if two melds are exactly equal, the **team with Trumpf** (the team that chose trump this round) wins.
 - **Steck** always counts, even if the team made no points.
 - Sequences longer than five cards are not handled.

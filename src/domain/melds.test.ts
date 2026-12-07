@@ -106,16 +106,25 @@ describe('melds', () => {
     expect(result.counted).toBe(0);
   });
 
-  it('gives the melds to the other team if the highest team made no point', () => {
+  it('counts the melds of a team with 0 points if it won a trick (157 : 0, no Match)', () => {
     const result = evaluateMelds(
       [[seq('vierblatt', 'A')], [seq('dreiblatt', 'A'), seq('dreiblatt', 'K')]],
       [0, 157],
+    );
+    expect(result.points).toEqual([50, 0]);
+    expect(result.counted).toBe(0);
+  });
+
+  it('gives the melds to the other team if the highest team won no trick (Match against it)', () => {
+    const result = evaluateMelds(
+      [[seq('vierblatt', 'A')], [seq('dreiblatt', 'A'), seq('dreiblatt', 'K')]],
+      [0, 257],
     );
     expect(result.points).toEqual([0, 40]);
     expect(result.counted).toBe(1);
   });
 
-  it('counts no melds if the highest team made no point and the other has none', () => {
+  it('counts no melds if the highest team won no trick and the other has none', () => {
     const result = evaluateMelds([[seq('vierblatt', 'A')], []], [0, 257]);
     expect(result.points).toEqual([0, 0]);
     expect(result.counted).toBeNull();

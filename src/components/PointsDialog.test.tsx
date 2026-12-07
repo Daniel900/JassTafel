@@ -35,11 +35,13 @@ describe('PointsDialog', () => {
     await type(user, '157');
     expect(screen.getByTestId('preview-cards-1')).toHaveTextContent('157');
     expect(screen.getByTestId('preview-cards-0')).toHaveTextContent('0');
-    // team 0 made no point → its melds do not count
-    expect(screen.getByTestId('preview-melds-0')).toHaveTextContent('');
+    // team 0 has 0 points but won a trick (no Match) → its Vierblatt still counts
+    expect(screen.getByTestId('preview-melds-0')).toHaveTextContent('+50');
     await user.click(screen.getByRole('button', { name: 'Match' }));
     expect(screen.getByTestId('points-input')).toHaveTextContent('257');
     expect(screen.getByTestId('preview-cards-1')).toHaveTextContent('257');
+    // Match: team 0 won no trick → no Meldepunkte
+    expect(screen.getByTestId('preview-melds-0')).toHaveTextContent('');
   });
 
   it('disables confirm for invalid values', async () => {

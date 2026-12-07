@@ -192,9 +192,10 @@ export function RulesDialog({ onClose }: Props) {
             </li>
           </ol>
           <p>
-            Mindestens ein Punkt: Meldepunkte zählen nur, wenn das Team in dieser Runde mindestens
-            einen Kartenpunkt gemacht hat. Hat das Team mit der höchsten Meldung keinen Punkt gemacht, erhält
-            stattdessen das andere Team seine Meldepunkte.
+            Mindestens ein Stich: Meldepunkte zählen nur, wenn das Team in dieser Runde mindestens einen Stich
+            gemacht hat – auch ein Stich ohne Punkte genügt. Keine Meldepunkte gibt es also nur, wenn das andere
+            Team einen Match macht. Hat das Team mit der höchsten Meldung keinen Stich gemacht, erhält stattdessen
+            das andere Team seine Meldepunkte.
           </p>
           <p>
             Steck zählt immer – unabhängig von der höchsten Meldung und auch dann, wenn das Team keinen Punkt
