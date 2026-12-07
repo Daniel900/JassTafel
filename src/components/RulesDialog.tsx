@@ -51,8 +51,8 @@ export function RulesDialog({ onClose }: Props) {
 
         <Section title="3. Trumpf">
           <p>
-            In jeder Runde bestimmt ein Team den Trumpf. Das wechselt nach jeder Runde zum anderen Team – auch über
-            das Ende eines Spiels hinaus ins nächste Spiel. Wer am Zug ist, darf den Trumpf selbst wählen oder zum
+            In jeder Runde bestimmt ein Team den Trumpf. Das wechselt nach jeder Runde zum anderen Team. Nach einem
+            Spielende hat im nächsten Spiel zuerst das <strong>Verlierer-Team</strong> den Trumpf. Wer am Zug ist, darf den Trumpf selbst wählen oder zum
             Partner <strong>schieben</strong>, der dann wählen muss. Beim Schieben dürfen keine Absprachen
             stattfinden – weder Worte noch Zeichen über die eigenen Karten.
           </p>
@@ -238,7 +238,7 @@ export function RulesDialog({ onClose }: Props) {
               <strong>Siege:</strong> Neben der Runden-Anzeige sieht jedes Team seine Siege des Abends.
             </li>
             <li>
-              <strong>Spielende:</strong> «Nächstes Spiel» startet das nächste Spiel, die Siege bleiben. Im Menü
+              <strong>Spielende:</strong> «Nächstes Spiel» startet das nächste Spiel, die Siege bleiben und das Verlierer-Team hat zuerst den Trumpf. Im Menü
               startet «Neuer Jass-Abend» ganz von vorne – Punkte <em>und</em> Siege werden gelöscht.
             </li>
             <li>
