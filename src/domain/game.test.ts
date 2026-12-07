@@ -66,6 +66,20 @@ describe('game', () => {
     expect(g.history[0]).toMatchObject({ number: 1, trumpTeam: 0, cardPoints: [90, 67], meldPoints: [0, 20] });
   });
 
+  it('counts the Meldung of a team with 0 points that won a trick, but not after a Match', () => {
+    const vierblatt: Meld = { id: 'v', type: 'vierblatt' };
+    // 157 : 0 without Match → team 0 won a trick without points → Vierblatt counts
+    let g = gameReducer(createGame(), { type: 'addMeld', team: 0, meld: vierblatt });
+    g = gameReducer(g, { type: 'confirmRound', team: 1, points: 157 });
+    expect(totalScore(g, 0)).toBe(50);
+    expect(totalScore(g, 1)).toBe(157);
+    // Match against team 0 → no Meldepunkte
+    g = gameReducer(createGame(), { type: 'addMeld', team: 0, meld: vierblatt });
+    g = gameReducer(g, { type: 'confirmRound', team: 1, points: 257 });
+    expect(totalScore(g, 0)).toBe(0);
+    expect(totalScore(g, 1)).toBe(257);
+  });
+
   it('handles a Match entered by the second team', () => {
     let g = gameReducer(createGame(), { type: 'addMeld', team: 0, meld: steck });
     g = gameReducer(g, { type: 'confirmRound', team: 1, points: 257 });

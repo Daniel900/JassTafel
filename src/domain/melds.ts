@@ -1,3 +1,4 @@
+import { MATCH_POINTS } from './scoring';
 import { type Rank, RANKS, RANK_NAMES, rankIndex } from './cards';
 
 export type MeldType =
@@ -221,9 +222,9 @@ export interface MeldResult {
 /**
  * Calculates the meld points of a round.
  * - The team with the highest single meld gets all its (competing) melds counted,
- *   if it made at least one card point.
- * - If that team made no card point, the other team gets its melds counted instead
- *   (if it has any and made at least one card point).
+ *   if it won at least one trick (Stich) – a trick without points is enough.
+ * - If that team won no trick (the other team made a Match), the other team gets its
+ *   melds counted instead (if it has any).
  * - Steck always counts, also if the team made no points.
  */
 export function evaluateMelds(
@@ -232,11 +233,14 @@ export function evaluateMelds(
   trumpTeam: TeamIndex = 0,
 ): MeldResult {
   const winner = meldWinner(melds, trumpTeam);
+  // A team won no trick only if the other team made a Match (all tricks). With 157 : 0 the
+  // team with 0 points still won a trick without points.
+  const wonTrick = (team: TeamIndex) => cardPointsByTeam[team === 0 ? 1 : 0] !== MATCH_POINTS;
   let counted: MeldWinner = null;
   if (winner !== null) {
     const loser: TeamIndex = winner === 0 ? 1 : 0;
-    if (cardPointsByTeam[winner] > 0) counted = winner;
-    else if (cardPointsByTeam[loser] > 0 && melds[loser].some(isCompetingMeld)) counted = loser;
+    if (wonTrick(winner)) counted = winner;
+    else if (wonTrick(loser) && melds[loser].some(isCompetingMeld)) counted = loser;
   }
   const points: [number, number] = [0, 0];
   for (const team of [0, 1] as const) {
