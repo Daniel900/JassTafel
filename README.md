@@ -68,7 +68,10 @@ npm run dev        # dev server on http://localhost:5173
 npm test           # unit + component tests (Vitest, Testing Library)
 npm run typecheck
 npm run build      # production build into dist/
+npm run check:layout  # builds, then checks on 15 emulated phones/tablets that nothing is cut off (needs Playwright + Chromium)
 ```
+
+Notes for AI coding sessions (workflow, wording decisions, pitfalls) are in [`CLAUDE.md`](CLAUDE.md).
 
 ## Docker
 
